@@ -104,7 +104,9 @@ footer{border-top:1px solid #ffffff12;padding:26px 0;color:#8490a5;font-size:13p
  }catch(err){say(err.message||"Authentication failed. Please try again.",true)}
  finally{busyState(false)}
  });
- async function oauth(provider){if(busy)return;busyState(true);say("");try{const {error}=await sb.auth.signInWithOAuth({provider,options:{redirectTo:REDIRECT_URL}});if(error)throw error;}catch(err){say(err.message||("Could not start "+provider+" sign-in."),true);busyState(false)}}\n document.getElementById("googleOAuth").addEventListener("click",()=>oauth("google"));document.getElementById("facebookOAuth").addEventListener("click",()=>oauth("facebook"));\n forgot.addEventListener("click",()=>{setMode("forgot");email.focus()});
+ async function oauth(provider){if(busy)return;busyState(true);say("");try{const {error}=await sb.auth.signInWithOAuth({provider,options:{redirectTo:REDIRECT_URL}});if(error)throw error;}catch(err){say(err.message||("Could not start "+provider+" sign-in."),true);busyState(false)}}
+ document.getElementById("googleOAuth").addEventListener("click",()=>oauth("google"));document.getElementById("facebookOAuth").addEventListener("click",()=>oauth("facebook"));
+ forgot.addEventListener("click",()=>{setMode("forgot");email.focus()});
  function showUser(user){if(user){actions.hidden=true;userBox.hidden=false;document.getElementById("userEmail").textContent=user.email||"Signed in";}else{actions.hidden=false;userBox.hidden=true}}
  document.getElementById("logoutBtn").addEventListener("click",async()=>{const {error}=await sb.auth.signOut();if(error){alert(error.message);return}showUser(null);});
  sb.auth.onAuthStateChange((event,session)=>{showUser(session?.user||null);if(event==="PASSWORD_RECOVERY")openAuth("recovery")});
