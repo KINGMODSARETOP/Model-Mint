@@ -66,7 +66,7 @@ footer{border-top:1px solid #ffffff12;padding:26px 0;color:#8490a5;font-size:13p
  function closeAuth(){modal.classList.remove("open");document.body.style.overflow="";say("")}
  function setMode(next){
   mode=next;
-  const signup=mode==="signup",recovery=mode==="recovery",forgotMode=mode==="forgot";
+  const signup=mode==="signup",recovery=mode==="recovery",forgotMode=mode==="forgot";\n  email.closest(".auth-field").hidden=recovery;email.required=!recovery;password.autocomplete=recovery?"new-password":"current-password";
   loginTab.classList.toggle("active",!signup&&!recovery&&!forgotMode);
   signupTab.classList.toggle("active",signup);
   title.textContent=signup?"Create your account":recovery?"Set a new password":forgotMode?"Reset your password":"Welcome back";
@@ -77,7 +77,7 @@ footer{border-top:1px solid #ffffff12;padding:26px 0;color:#8490a5;font-size:13p
   confirmWrap.hidden=!signup&&!recovery;
   confirmPassword.required=signup||recovery;
   forgot.hidden=signup||recovery||forgotMode;
-  document.getElementById("authSwitch").hidden=recovery||forgotMode;document.querySelector(".auth-tabs").hidden=forgotMode;document.getElementById("socialAuth").hidden=recovery||forgotMode;
+  document.getElementById("authSwitch").hidden=recovery||forgotMode;document.querySelector(".auth-tabs").hidden=forgotMode||recovery;document.getElementById("socialAuth").hidden=recovery||forgotMode;
   const switchText=signup?'Already have an account? <button id="switchAuth" type="button">Log in</button>':forgotMode?'Remember your password? <button id="switchAuth" type="button">Back to login</button>':'Don’t have an account? <button id="switchAuth" type="button">Sign up</button>';
   document.getElementById("authSwitch").innerHTML=switchText;
   const switchButton=document.getElementById("switchAuth");
@@ -100,7 +100,7 @@ footer{border-top:1px solid #ffffff12;padding:26px 0;color:#8490a5;font-size:13p
    const {data,error}=await sb.auth.signUp({email:mail,password:pass,options:{emailRedirectTo:REDIRECT_URL,data:{display_name:mail.split("@")[0]}}});
    if(error)throw error;
    if(data.session){await ensureProfile(data.user);say("Success! Your ModelMint account is created and you are signed in.",false,true);}
-   else{say("Success! Account created. Check your inbox (and spam folder) to confirm your email, then log in.",false,true);form.reset();}
+   else{say("Request received. If this email can be registered, a confirmation message will arrive shortly. Check your inbox and spam folder.",false,true);form.reset();}
   }else{
    const {data,error}=await sb.auth.signInWithPassword({email:mail,password:pass});if(error)throw error;
    if(data.user)await ensureProfile(data.user);say("Success! You are logged in to ModelMint.",false,true);setTimeout(closeAuth,1100);
