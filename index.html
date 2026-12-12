@@ -79,7 +79,7 @@ footer{border-top:1px solid #ffffff12;padding:26px 0;color:#8490a5;font-size:13p
   confirmWrap.hidden=!signup&&!recovery;
   confirmPassword.required=signup||recovery;
   forgot.hidden=signup||recovery||forgotMode;
-  document.getElementById("authSwitch").hidden=recovery||forgotMode;document.querySelector(".auth-tabs").hidden=forgotMode||recovery;document.getElementById("socialAuth").hidden=recovery||forgotMode;
+  document.getElementById("authSwitch").hidden=recovery;document.querySelector(".auth-tabs").hidden=forgotMode||recovery;document.getElementById("socialAuth").hidden=recovery||forgotMode;
   const switchText=signup?'Already have an account? <button id="switchAuth" type="button">Log in</button>':forgotMode?'Remember your password? <button id="switchAuth" type="button">Back to login</button>':'Don’t have an account? <button id="switchAuth" type="button">Sign up</button>';
   document.getElementById("authSwitch").innerHTML=switchText;
   const switchButton=document.getElementById("switchAuth");
