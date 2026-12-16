@@ -31,8 +31,18 @@
 <div class="footer-note">Model Mint Admin • Secure session • Data refreshes from Supabase</div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL="https://drecxzvdhanpkweqcwxo.supabase.co",SUPABASE_KEY="sb_publishable_mg9XtMr33Zuo00IK66RWQA_gOv1EPqM";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const $=id=>document.getElementById(id);let member=null,summary=null,creatorRows=[],creatorFilter="pending",activePage="overview";
+const $=id=>document.getElementById(id);
+async function loadSupabaseClient(){
+ if(window.supabase&&window.supabase.createClient)return;
+ $("loginError").textContent="Loading secure sign-in service…";
+ const load=src=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error("Could not load "+src));document.head.appendChild(s)});
+ try{await load("https://unpkg.com/@supabase/supabase-js@2");}catch(e){await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");}
+ if(!window.supabase||!window.supabase.createClient)throw new Error("Sign-in service did not initialize. Please check your internet connection and reload.");
+}
+async function startAdmin(){
+ await loadSupabaseClient();
+ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ let member=null,summary=null,creatorRows=[],creatorFilter="pending",activePage="overview";
 function view(id){["loginView","deniedView","appView"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(minor){return (Number(minor||0)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -53,4 +63,6 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{creatorFilter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderCreators()}));
 $("creatorList").addEventListener("click",e=>{const b=e.target.closest("[data-review]");if(b)review(b.dataset.id,b.dataset.review)});
 sb.auth.onAuthStateChange(()=>setTimeout(verify,0));verify();
+}
+startAdmin().catch(error=>{$("loginError").textContent="Panel initialization failed: "+(error?.message||"Unknown error");$("loginBtn").disabled=true;$("signupBtn").disabled=true;});
 </script></body></html>
