@@ -9,8 +9,8 @@
 <div id="deniedView" class="login-wrap hidden"><section class="login"><div class="logo">M</div><h1 style="margin-top:20px">Access not activated</h1><p class="muted">This account is signed in, but it has not been assigned Super Admin or staff access. No dashboard data has been loaded.<br><span id="deniedReason" class="error"></span></p><button class="btn" id="deniedLogout">Sign out</button></section></div>
 <div id="appView" class="layout hidden"><aside class="side"><div class="brand"><div class="logo">M</div><div>Model Mint<small>Super Admin</small></div></div><nav class="nav" id="nav">
 <button class="active" data-page="overview"><span class="ico">⌂</span>Overview</button>
-<button data-page="creators"><span class="ico">✦</span>Creators</button>
-<button data-page="models"><span class="ico">◇</span>Models</button>
+<button data-page="creators" data-permission="creators.view"><span class="ico">✦</span>Creators</button>
+<button data-page="models" data-permission="models.view"><span class="ico">◇</span>Models</button>
 <button data-page="users"><span class="ico">♙</span>Users</button>
 <button data-page="finance" data-permission="finance.view" class="hidden"><span class="ico">₹</span>Finance</button>
 <button data-page="team" data-owner="true" class="hidden"><span class="ico">♧</span>Team</button>
