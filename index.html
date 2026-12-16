@@ -45,6 +45,18 @@ footer{border-top:1px solid #ffffff12;padding:26px 0;color:#8490a5;font-size:13p
 .sample-save-btn{margin:9px 0 0 6px;padding:7px 10px;font-size:11px;min-height:30px;border-radius:9px;cursor:pointer}.mm-auth-check{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(7,10,18,.96);backdrop-filter:blur(14px);color:#f4f6fb}.mm-auth-check-spinner{width:38px;height:38px;border:3px solid #ffffff24;border-top-color:#8cf0c8;border-radius:50%;animation:mmAuthSpin .8s linear infinite}.mm-auth-check p{margin:0;color:#b8c3d5;font-size:14px}.mm-auth-checking .mm-auth-check{display:flex}.mm-auth-checking body{overflow:hidden}@keyframes mmAuthSpin{to{transform:rotate(360deg)}}.sample-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0}
 /* Account settings and support */
 .account-overlay{position:fixed;inset:0;z-index:75;background:#05070dcc;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px}.account-overlay.open{display:flex}.account-panel{position:relative;width:min(100%,560px);max-height:calc(100dvh - 32px);overflow:auto;background:#111522;border:1px solid #ffffff20;border-radius:22px;padding:24px;animation:authEnter .28s ease}.account-panel h2{font-size:25px;margin:4px 0 7px;letter-spacing:-.6px}.account-panel>p{color:var(--muted);font-size:14px;margin:0 0 18px}.account-close{position:absolute;right:15px;top:14px;width:34px;height:34px;border:0;border-radius:10px;background:#ffffff0c;color:#dce5f2;font-size:22px;cursor:pointer}.account-section{padding:16px 0;border-top:1px solid #ffffff12}.account-section h3{font-size:15px;margin:0 0 5px}.account-section>p{font-size:13px;color:var(--muted);margin:0 0 12px}.account-field{display:block;margin:10px 0}.account-field span{display:block;font-size:12px;color:#b8c3d5;margin-bottom:6px}.account-field input{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #ffffff20;background:#090d17;color:#f4f6fb;font:inherit;outline:none}.account-field input:focus{border-color:#8cf0c8}.account-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.account-actions .btn{min-height:40px}.account-note{font-size:12px;color:#aebbd0;margin-top:9px;min-height:18px}.help-faq{border:1px solid #ffffff16;border-radius:12px;margin:9px 0;overflow:hidden;background:#ffffff04}.help-faq summary{cursor:pointer;list-style:none;padding:13px 15px;font-size:14px;font-weight:600}.help-faq summary::-webkit-details-marker{display:none}.help-faq summary:after{content:"＋";float:right;color:#8cf0c8}.help-faq[open] summary:after{content:"−"}.help-faq p{padding:0 15px 14px;margin:0;color:#b8c3d5;font-size:13px;line-height:1.6}.help-contact{padding:14px;border:1px solid #8cf0c833;background:#8cf0c80a;border-radius:13px;margin-top:15px}.help-contact strong{display:block;margin-bottom:5px}.help-contact p{font-size:13px;color:#b8c3d5;margin:0 0 10px}
+
+/* Mobile rendering optimizations: keep below-the-fold sections ready without lazy reveal. */
+@media(max-width:760px){
+  main>.section{contain:layout style}
+  .grid{align-items:stretch}
+  .tile{transition:border-color .18s ease,background-color .18s ease}
+  .tile:hover{transform:none}
+  .float-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
