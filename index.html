@@ -36,7 +36,7 @@ footer{border-top:1px solid #ffffff12;padding:26px 0;color:#8490a5;font-size:13p
 .download-info strong{display:block;font-size:14px}
 .download-info small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
 .download-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.download-actions .btn{padding:9px 12px;font-size:12px;cursor:pointer}
+.download-actions .btn{padding:7px 10px;font-size:11px;line-height:1.25;min-height:32px;cursor:pointer}
 .download-tag{font-size:10px;color:var(--mint);border:1px solid #8cf0c844;border-radius:99px;padding:3px 7px}
 .download-empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #ffffff25;border-radius:15px}
 @media(max-width:520px){.downloads-panel{padding:17px}.download-item{align-items:flex-start;flex-wrap:wrap}.download-actions{width:100%;padding-left:72px}.downloads-head h2{font-size:22px}}
@@ -162,7 +162,7 @@ function renderSampleModels(){
   const icon=document.createElement("div");icon.className="emoji";icon.textContent=asset.icon;
   const name=document.createElement("h3");name.textContent=asset.name;
   const meta=document.createElement("small");meta.textContent=asset.category+" · Free demo";
-  const btn=document.createElement("button");btn.type="button";btn.className="btn primary";btn.style.marginTop="14px";btn.textContent="Download sample";
+  const btn=document.createElement("button");btn.type="button";btn.className="btn primary";btn.style.marginTop="10px";btn.style.padding="8px 12px";btn.style.fontSize="12px";btn.style.minHeight="34px";btn.textContent="Download sample";
   btn.addEventListener("click",()=>downloadDemoAsset(asset));
   card.append(icon,name,meta,btn);host.appendChild(card);
  });
